@@ -1,0 +1,22 @@
+# Datasets & large point cloud maps
+datasets/
+maps/
+*.bag
+*.pcd
+
+# ROS catkin build artifacts & symlinks
+catkin_ws/build/
+catkin_ws/devel/
+catkin_ws/install/
+catkin_ws/src/CMakeLists.txt
+
+# FAST-LIO runtime logs, PCD dumps & backup originals
+**/Log/
+**/PCD/
+*.orig
+
+# Python & OS caches
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

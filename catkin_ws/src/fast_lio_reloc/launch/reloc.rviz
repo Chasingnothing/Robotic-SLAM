@@ -1,0 +1,69 @@
+Panels:
+  - Class: rviz/Displays
+    Name: Displays
+  - Class: rviz/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz/Grid
+      Enabled: true
+      Name: Grid
+      Plane Cell Count: 40
+      Cell Size: 5
+    - Class: rviz/TF
+      Enabled: true
+      Name: TF
+    - Class: rviz/PointCloud2
+      Enabled: true
+      Name: PriorMap
+      Topic: /localization/prior_map
+      Size (Pixels): 2
+      Style: Flat Squares
+      Color Transformer: AxisColor
+      Axis: Z
+      Alpha: 0.45
+    - Class: rviz/PointCloud2
+      Enabled: true
+      Name: AlignedScan
+      Topic: /localization/aligned_cloud
+      Size (Pixels): 3
+      Style: Flat Squares
+      Color Transformer: FlatColor
+      Color: 255; 60; 60
+    - Class: rviz/Path
+      Enabled: true
+      Name: RelocPath
+      Topic: /localization/path
+      Color: 0; 255; 120
+      Line Width: 0.15
+    - Class: rviz/Marker
+      Enabled: true
+      Name: DegeneracyDirection
+      Marker Topic: /degeneracy/direction_marker
+    - Class: rviz/Odometry
+      Enabled: true
+      Name: RelocOdometry
+      Topic: /localization/odometry
+      Keep: 20
+      Shape:
+        Value: Arrow
+  Global Options:
+    Background Color: 24; 26; 32
+    Fixed Frame: map
+  Tools:
+    - Class: rviz/Interact
+    - Class: rviz/MoveCamera
+    - Class: rviz/Select
+    - Class: rviz/SetInitialPose
+      Topic: /initialpose
+  Views:
+    Current:
+      Class: rviz/Orbit
+      Distance: 85.0
+      Focal Point:
+        X: 55.0
+        Y: 8.0
+        Z: 0.0
+      Pitch: 0.85
+      Yaw: 1.57

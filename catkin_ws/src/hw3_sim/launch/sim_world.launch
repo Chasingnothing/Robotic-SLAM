@@ -1,0 +1,20 @@
+<launch>
+    <arg name="gui" default="false" />
+    <arg name="x" default="0.0" />
+    <arg name="y" default="0.0" />
+    <arg name="z" default="0.02" />
+    <arg name="yaw" default="0.0" />
+
+    <include file="$(find gazebo_ros)/launch/empty_world.launch">
+        <arg name="world_name" value="$(find hw3_sim)/worlds/degenerate_corridor.world" />
+        <arg name="paused" value="false" />
+        <arg name="use_sim_time" value="true" />
+        <arg name="gui" value="$(arg gui)" />
+        <arg name="headless" value="$(eval not gui)" />
+    </include>
+
+    <param name="robot_description" command="$(find xacro)/xacro $(find hw3_sim)/urdf/hw3_robot.urdf.xacro" />
+    <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher" />
+    <node pkg="gazebo_ros" type="spawn_model" name="spawn_hw3_robot" output="screen"
+          args="-urdf -param robot_description -model hw3_robot -x $(arg x) -y $(arg y) -z $(arg z) -Y $(arg yaw)" />
+</launch>

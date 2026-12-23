@@ -1,0 +1,37 @@
+<launch>
+    <arg name="gui" default="false" />
+    <arg name="rviz" default="false" />
+    <arg name="degen_enable" default="true" />
+    <arg name="kf_save" default="false" />
+    <arg name="kf_dir" default="/workspace/maps/gazebo_corridor" />
+
+    <include file="$(find hw3_sim)/launch/sim_world.launch">
+        <arg name="gui" value="$(arg gui)" />
+    </include>
+
+    <rosparam command="load" file="$(find hw3_sim)/config/sim_vlp16.yaml" />
+    <param name="feature_extract_enable" type="bool" value="0"/>
+    <param name="point_filter_num" type="int" value="1"/>
+    <param name="max_iteration" type="int" value="3" />
+    <param name="filter_size_surf" type="double" value="0.3" />
+    <param name="filter_size_map" type="double" value="0.3" />
+    <param name="cube_side_length" type="double" value="55.0" />
+    <param name="degeneracy/enable" type="bool" value="$(arg degen_enable)" />
+    <param name="degeneracy/trans_eig_low" type="double" value="30.0" />
+    <param name="degeneracy/trans_eig_high" type="double" value="55.0" />
+    <param name="degeneracy/trans_ratio_low" type="double" value="0.05" />
+    <param name="degeneracy/trans_ratio_high" type="double" value="0.12" />
+    <param name="degeneracy/rot_eig_low" type="double" value="50.0" />
+    <param name="degeneracy/rot_eig_high" type="double" value="200.0" />
+    <param name="degeneracy/skip_map_update_on_severe" type="bool" value="true" />
+    <param name="keyframe_save/enable" type="bool" value="$(arg kf_save)" />
+    <param name="keyframe_save/dir" type="string" value="$(arg kf_dir)" />
+    <param name="keyframe_save/dist_thresh" type="double" value="2.0" />
+    <param name="keyframe_save/angle_thresh" type="double" value="0.26" />
+
+    <node pkg="fast_lio" type="fastlio_mapping" name="laserMapping" output="screen" />
+
+    <group if="$(arg rviz)">
+        <node pkg="rviz" type="rviz" name="rviz" args="-d $(find fast_lio)/rviz_cfg/loam_livox.rviz" />
+    </group>
+</launch>
